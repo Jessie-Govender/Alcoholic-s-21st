@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:#2f3b36;
+  font-family:'Cormorant Garamond', serif;
+  overflow:hidden;
+  height:100vh;
+}
+
+/* ================= ENVELOPE ================= */
+#envelope {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:320px; height:200px;
+  cursor:pointer;
+  z-index:10;
+}
+
+#env-body {
+  width:100%; height:100%;
+  background:black;
+  border-radius:8px;
+}
+
+#env-flap {
+  position:absolute;
+  top:0; left:0;
+  width:0; height:0;
+  border-left:160px solid transparent;
+  border-right:160px solid transparent;
+  border-bottom:100px solid #111;
+}
+
+#env-text {
+  position:absolute;
+  top:38%;
+  width:100%;
+  text-align:center;
+  color:white;
+  letter-spacing:2px;
+  font-size:1.1em;
+}
+
+/* ================= POPUP ================= */
+#popup {
+  position:absolute;
+  top:20%;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  padding:25px;
+  width:520px;
+  border-radius:12px;
+  text-align:center;
+  display:none;
+  z-index:20;
+}
+
+#popup button {
+  margin:10px;
+  padding:10px 25px;
+  font-family:inherit;
+  border:none;
+  cursor:pointer;
+  background:#7fbf9c;
+  font-size:1em;
+}
+
+/* ================= CHAMPAGNE ================= */
+#champagne {
+  position:absolute;
+  top:40%; left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  text-align:center;
+  z-index:9;
+  transition:0.8s ease;
+}
+
+#champagne svg {
+  width:140px;
+}
+
+#champagne span {
+  font-size:3em;
+  color:#f5d76e;
+}
+
+/* ================= LETTER ================= */
+#letter {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:700px;
+  max-width:90%;
+  height:80%;
+  background:#f9f6ef;
+  padding:50px;
+  border-radius:12px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.4);
+  overflow-y:auto;
+  display:none;
+  z-index:5;
+  line-height:1.8em;
+  font-size:1.25em;
+}
+
+/* Vintage lines */
+#letter::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.05),
+    rgba(0,0,0,0.05) 1px,
+    transparent 1px,
+    transparent 28px
+  );
+  pointer-events:none;
+}
+
+/* ================= DECORATIONS (BEHIND LETTER) ================= */
+.decoration {
+  position:absolute;
+  z-index:1;
+  animation:pulse 2s infinite alternate;
+}
+
+/* Hearts */
+.heart {
+  width:60px; height:60px;
+  background:red;
+  clip-path: path("M30 55 C10 35 0 25 0 15 A15 15 0 0 1 30 15 A15 15 0 0 1 60 15 C60 25 50 35 30 55 Z");
+}
+
+/* Weed leaf */
+.leaf {
+  width:70px; height:70px;
+  background:#2ecc71;
+  clip-path: polygon(
+    50% 0%, 60% 25%, 90% 30%, 65% 45%,
+    75% 75%, 50% 60%, 25% 75%, 35% 45%,
+    10% 30%, 40% 25%
+  );
+  box-shadow:0 0 12px rgba(0,0,0,0.4);
+}
+
+/* Blunt */
+.joint {
+  width:70px; height:14px;
+  background:#c9b18f;
+  border-radius:8px;
+}
+
+.joint::after {
+  content:'';
+  position:absolute;
+  right:-8px; top:-10px;
+  width:14px; height:14px;
+  background:rgba(200,200,200,0.6);
+  border-radius:50%;
+  animation:smoke 2s infinite;
+}
+
+@keyframes pulse {
+  from { transform:scale(1); }
+  to { transform:scale(1.2); }
+}
+
+@keyframes smoke {
+  from { transform:translateY(0); opacity:1; }
+  to { transform:translateY(-25px); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Envelope -->
+<div id="envelope">
+  <div id="env-body"></div>
+  <div id="env-flap"></div>
+  <div id="env-text">CLICK HERE</div>
+</div>
+
+<!-- Popup -->
+<div id="popup">
+  You have received an anonymous letter from someone who wishes she could have given this to you in person.
+  <br><br>
+  Would you like to open it?
+  <br><br>
+  <button onclick="openLetter()">Yes</button>
+  <button onclick="openLetter()">No</button>
+</div>
+
+<!-- Champagne -->
+<div id="champagne">
+<svg viewBox="0 0 120 300">
+  <rect x="45" y="40" width="30" height="160" rx="10" fill="#1b5e20"/>
+  <rect x="50" y="10" width="20" height="40" rx="5" fill="#cfae70"/>
+  <polygon points="45,10 75,10 60,0" fill="#e5c97c"/>
+</svg>
+<span>21</span>
+</div>
+
+<!-- Letter -->
+<div id="letter">
+I promised God I wouldn’t ask him for anything this year, but today I make an exception.
+
+I pray you get everything you’re working so damn hard for.
+I hope every obstacle, every difficulty, every pain is erased from your life.
+I hope every sacrifice, every struggle pays you back triple fold.
+
+You’re the best thing that ever happened to me, and I’ll never forgive myself for losing that.
+But no one is more grateful for this day than me —
+because if it wasn’t for today, you would’ve never come into my life.
+
+Thank you for being you.
+Thank you for listening to my nonsense.
+Thank you for the happiest four months of my life.
+
+Happy Birthday, love ❤️  
+
+P.S. I learnt code for you, you ungrateful shit 😘
+</div>
+
+<script>
+const env = document.getElementById('envelope');
+const popup = document.getElementById('popup');
+const champagne = document.getElementById('champagne');
+const letter = document.getElementById('letter');
+
+env.onclick = () => popup.style.display='block';
+
+function openLetter(){
+  popup.style.display='none';
+  env.style.opacity=0;
+  setTimeout(()=>{
+    env.remove();
+    champagne.style.transform='translate(-50%,-50%) scale(1)';
+    setTimeout(()=>{
+      champagne.style.display='none';
+      letter.style.display='block';
+      autoScroll(letter);
+      spawnDecor();
+    },1200);
+  },800);
+}
+
+function autoScroll(el){
+  let y=0;
+  setInterval(()=>{ y+=0.3; el.scrollTop=y; },30);
+}
+
+function spawnDecor(){
+  for(let i=0;i<6;i++){
+    let h=document.createElement('div');
+    h.className='decoration heart';
+    h.style.left=Math.random()*100+'%';
+    h.style.top=Math.random()*100+'%';
+    document.body.appendChild(h);
+
+    let l=document.createElement('div');
+    l.className='decoration leaf';
+    l.style.left=Math.random()*100+'%';
+    l.style.top=Math.random()*100+'%';
+    document.body.appendChild(l);
+
+    let j=document.createElement('div');
+    j.className='decoration joint';
+    j.style.left=Math.random()*100+'%';
+    j.style.top=Math.random()*100+'%';
+    document.body.appendChild(j);
+  }
+}
+</script>
+
+</body>
+</html>
