@@ -86,13 +86,16 @@ body {
   transition:0.8s ease;
 }
 
-#champagne svg {
-  width:140px;
+#champagne img {
+  width:120px;
 }
 
 #champagne span {
+  display:block;
   font-size:3em;
   color:#f5d76e;
+  margin-top:10px;
+  text-align:center;
 }
 
 /* ================= LETTER ================= */
@@ -111,7 +114,7 @@ body {
   display:none;
   z-index:5;
   line-height:1.8em;
-  font-size:1.25em;
+  font-size:1.2em;
 }
 
 /* Vintage lines */
@@ -129,47 +132,15 @@ body {
   pointer-events:none;
 }
 
-/* ================= DECORATIONS (BEHIND LETTER) ================= */
-.decoration {
-  position:absolute;
-  z-index:1;
-  animation:pulse 2s infinite alternate;
-}
-
-/* Hearts */
+/* ================= HEARTS ================= */
 .heart {
-  width:60px; height:60px;
+  position:absolute;
+  width:50px;
+  height:50px;
   background:red;
   clip-path: path("M30 55 C10 35 0 25 0 15 A15 15 0 0 1 30 15 A15 15 0 0 1 60 15 C60 25 50 35 30 55 Z");
-}
-
-/* Weed leaf */
-.leaf {
-  width:70px; height:70px;
-  background:#2ecc71;
-  clip-path: polygon(
-    50% 0%, 60% 25%, 90% 30%, 65% 45%,
-    75% 75%, 50% 60%, 25% 75%, 35% 45%,
-    10% 30%, 40% 25%
-  );
-  box-shadow:0 0 12px rgba(0,0,0,0.4);
-}
-
-/* Blunt */
-.joint {
-  width:70px; height:14px;
-  background:#c9b18f;
-  border-radius:8px;
-}
-
-.joint::after {
-  content:'';
-  position:absolute;
-  right:-8px; top:-10px;
-  width:14px; height:14px;
-  background:rgba(200,200,200,0.6);
-  border-radius:50%;
-  animation:smoke 2s infinite;
+  z-index:1;
+  animation:pulse 2s infinite alternate, floatHeart 4s ease-in-out infinite alternate;
 }
 
 @keyframes pulse {
@@ -177,9 +148,9 @@ body {
   to { transform:scale(1.2); }
 }
 
-@keyframes smoke {
-  from { transform:translateY(0); opacity:1; }
-  to { transform:translateY(-25px); opacity:0; }
+@keyframes floatHeart {
+  from { transform:translateY(0); }
+  to { transform:translateY(-15px); }
 }
 </style>
 </head>
@@ -205,33 +176,25 @@ body {
 
 <!-- Champagne -->
 <div id="champagne">
-<svg viewBox="0 0 120 300">
-  <rect x="45" y="40" width="30" height="160" rx="10" fill="#1b5e20"/>
-  <rect x="50" y="10" width="20" height="40" rx="5" fill="#cfae70"/>
-  <polygon points="45,10 75,10 60,0" fill="#e5c97c"/>
-</svg>
-<span>21</span>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Champagne_bottle.png" alt="Champagne Bottle">
+  <span>21</span>
 </div>
 
 <!-- Letter -->
 <div id="letter">
-I promised God I wouldn’t ask him for anything this year, but today I make an exception.
+I promised god I wouldn’t ask him for anything this year, but today I make an exception. I pray you get everything you’re working so damn hard for. I hope every obstacle, every difficulty, every pain is erased from your life. I hope every sacrifice, every difficulty, and every struggle pays you triple fold back. You’re the best thing that ever happened to me sudharshan, and I’ll never forgive myself for losing that. But no one is more grateful for this day than me, because if it wasn’t for this day, you would’ve never came into my life. Special shoutout to Aunty Maggie for bringing her pretty princess into this world - Standing ovation because no one’s topping that.
 
-I pray you get everything you’re working so damn hard for.
-I hope every obstacle, every difficulty, every pain is erased from your life.
-I hope every sacrifice, every struggle pays you back triple fold.
+Thank you for being you, for always listening to me yap about irrelevant shit. Thank you for always being there. Thank you for giving me the happiest 4 months of my life.
 
-You’re the best thing that ever happened to me, and I’ll never forgive myself for losing that.
-But no one is more grateful for this day than me —
-because if it wasn’t for today, you would’ve never come into my life.
+Oh and this is for you 🏆
+For making me retire at such a young age.
+I’ll never fully be able to explain how happy you make me. I’ll never be able to explain how empty it feels when I don’t speak to you, or that sinking fear that some day in the future there’s gonna be a day where we won’t even be talking, it’ll be like we never even met. Except we did, which is why that sinking terror haunts me every fucking day. And I’m telling you this because I want you to know how much you’re fucking worth brah. Making ME scared of LOSING a person, oh wait 🏆 here’s another one!!! Thank you for knowing me so well. Yea it’s annoying asf but the fact that it didn’t even take you that long to know me to the extent that you did, that’s a lot for me. I am so so proud of you! I’m proud of how you never give up, of how you know what you want and nothing is gonna stop you from achieving that. I’m proud of how ambitious you are, how smart you are. I’m proud of how you never let any thing bring you down, no matter how many things go wrong I proud of how you don’t give up. One of the many things I love about you is how ambitious you are. You’re a guy with a plan. You don’t find that in a lot of people nowadays. I’m also proud of your parents. They raised you right darling, and honestly I’ll forever be thankful to them because if it weren’t for them I would never have met my match 🥲 I used to think muruga sent you just for me and me only. I used to think it was meant to be, that he planned the whole thing like that. I just never thought that you being my last would mean you not being in my life - but still being the last. It’s you! And it’s always gonna be you. You’re everything I didn’t even know I wanted or needed. And that is what makes it so damn different. It would be different if I’d be saying you’re everything I’ve looked for. I haven’t looked for anything and yet you’re what I wanted without me even knowing I wanted it. I actually did think that love letters and all that crap was lame, I still do actually. But from you literally the smallest things just lights my entire life up. God knows how you just filled that empty space in my life I didn’t even know needed filling. But you’re fucking amazing! Words will never be enough for me to tell you how much I appreciate your existence. You know I hate birthdays, but I love your birthday so so much because one of muruga’s best creations was made that day.
 
-Thank you for being you.
-Thank you for listening to my nonsense.
-Thank you for the happiest four months of my life.
+And if someday you feel as though we can try again, I will be right here waiting for you.
 
-Happy Birthday, love ❤️  
+Happy Birthday Love ❤️
 
-P.S. I learnt code for you, you ungrateful shit 😘
+P.S - I learnt code for you, you ungrateful shit 😘
 </div>
 
 <script>
@@ -252,7 +215,7 @@ function openLetter(){
       champagne.style.display='none';
       letter.style.display='block';
       autoScroll(letter);
-      spawnDecor();
+      spawnHearts();
     },1200);
   },800);
 }
@@ -262,28 +225,17 @@ function autoScroll(el){
   setInterval(()=>{ y+=0.3; el.scrollTop=y; },30);
 }
 
-function spawnDecor(){
-  for(let i=0;i<6;i++){
-    let h=document.createElement('div');
-    h.className='decoration heart';
-    h.style.left=Math.random()*100+'%';
-    h.style.top=Math.random()*100+'%';
+function spawnHearts(){
+  const colors = ['red','green','blue'];
+  for(let i=0;i<15;i++){
+    let h = document.createElement('div');
+    h.className='heart';
+    h.style.left=Math.random()*90+'%';
+    h.style.top=Math.random()*90+'%';
+    h.style.background = colors[Math.floor(Math.random()*colors.length)];
     document.body.appendChild(h);
-
-    let l=document.createElement('div');
-    l.className='decoration leaf';
-    l.style.left=Math.random()*100+'%';
-    l.style.top=Math.random()*100+'%';
-    document.body.appendChild(l);
-
-    let j=document.createElement('div');
-    j.className='decoration joint';
-    j.style.left=Math.random()*100+'%';
-    j.style.top=Math.random()*100+'%';
-    document.body.appendChild(j);
   }
 }
 </script>
-
 </body>
 </html>
